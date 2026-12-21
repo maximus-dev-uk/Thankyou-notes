@@ -64,9 +64,13 @@ for game in games:
 
         achievement_data = achievement_response.json()
         achievements = achievement_data.get("playerstats", {}).get("achievements", [])
-        unlocked = sum(a.get("achieved") == 1 for a in achievements)
-        print(unlocked)
+
+        Pathogenic_unlocked = sum(a.get("achieved") == 1 for a in achievements)
+        Pathogenic_total = len(achievements)
         Pathogenic_hours = (game.get("playtime_forever")) / 60
+
+        
+        print("Achievments = ",Pathogenic_unlocked,"out of", Pathogenic_total)
         print("Pathogenic", round(Pathogenic_hours, 1), "hours" )
         
         
